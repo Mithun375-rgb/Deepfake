@@ -1,0 +1,244 @@
+/*
+  style.css — Media Forensics Global Stylesheet
+  ==============================================
+  Design tokens (CSS custom properties) are declared in :root so every
+  colour and size can be changed in one place.
+
+  Theme:
+    Background  — dark charcoal  (#1a1a2e / #16213e)
+    Primary     — crimson accent (#dc143c)
+    Text        — off-white      (#e0e0e0)
+    Cards       — slightly lighter charcoal (#1f2a44)
+*/
+
+/* ── Reset & Base ─────────────────────────────────────────────────────── */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-primary:    #1a1a2e;   /* deep navy-charcoal */
+  --bg-secondary:  #16213e;   /* slightly darker, used for the navbar */
+  --bg-card:       #1f2a44;   /* card / panel surfaces */
+  --accent:        #dc143c;   /* crimson */
+  --accent-hover:  #b01030;   /* darker crimson for hover states */
+  --text-primary:  #e0e0e0;   /* main body text */
+  --text-muted:    #8892a4;   /* subtitles, secondary text */
+  --border:        #2a3a5c;   /* subtle borders */
+  --radius:        10px;
+  --transition:    0.25s ease;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Navbar ───────────────────────────────────────────────────────────── */
+
+.navbar {
+  background-color: var(--bg-secondary);
+  border-bottom: 1px solid var(--border);
+  padding: 0 2rem;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+}
+
+.nav-icon {
+  font-size: 1.5rem;
+}
+
+.nav-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--text-primary);
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color var(--transition);
+}
+
+.nav-links a:hover {
+  color: var(--accent);
+}
+
+/* ── Hero Section ─────────────────────────────────────────────────────── */
+
+.hero {
+  flex: 1;                        /* fills remaining vertical space */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  text-align: center;
+  gap: 3rem;
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.4rem;
+  max-width: 700px;
+}
+
+/* Small badge above the main heading */
+.badge {
+  display: inline-block;
+  background-color: rgba(220, 20, 60, 0.15);
+  color: var(--accent);
+  border: 1px solid rgba(220, 20, 60, 0.4);
+  padding: 0.3rem 1rem;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.hero-title {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+/* Words wrapped in <span class="accent"> glow in crimson */
+.hero-title .accent {
+  color: var(--accent);
+}
+
+.hero-subtitle {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  max-width: 540px;
+}
+
+/* ── Primary Button / Link ────────────────────────────────────────────── */
+
+.btn-primary {
+  display: inline-block;        /* works for both <button> and <a> */
+  text-decoration: none;
+  background-color: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 0.85rem 2.4rem;
+  border-radius: var(--radius);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  transition: background-color var(--transition), transform var(--transition), box-shadow var(--transition);
+  box-shadow: 0 4px 18px rgba(220, 20, 60, 0.35);
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(220, 20, 60, 0.5);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* ── Status Message (shown by JS) ─────────────────────────────────────── */
+
+.status-message {
+  min-height: 1.4em;      /* reserves space so layout doesn't jump */
+  color: var(--accent);
+  font-size: 0.95rem;
+  font-style: italic;
+  transition: opacity var(--transition);
+}
+
+/* ── Feature Cards Grid ───────────────────────────────────────────────── */
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 900px;
+}
+
+.feature-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.8rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  text-align: center;
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+.feature-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-4px);
+}
+
+.feature-icon {
+  font-size: 2.2rem;
+}
+
+.feature-card h3 {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.feature-card p {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+/* ── Footer ───────────────────────────────────────────────────────────── */
+
+.footer {
+  background-color: var(--bg-secondary);
+  border-top: 1px solid var(--border);
+  text-align: center;
+  padding: 1.2rem 2rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+

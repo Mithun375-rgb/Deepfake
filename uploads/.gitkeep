@@ -1,0 +1,7 @@
+# This file intentionally left empty.
+#
+# Purpose: Git does not track empty directories.
+# Adding this .gitkeep file forces Git to include the uploads/ directory
+# in the repository so the folder exists for everyone who clones the project,
+# even though the uploaded files themselves are ignored via .gitignore.
+

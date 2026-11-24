@@ -1,0 +1,49 @@
+# .gitignore — Media Forensics
+# ================================
+# Tells Git which files and directories to ignore.
+# Lines starting with # are comments.
+
+# ── Python Virtual Environment ──────────────────────────────────────────
+# The .venv folder contains installed packages; it should never be
+# committed — anyone cloning the repo runs `pip install -r requirements.txt`
+# to recreate it locally.
+.venv/
+venv/
+env/
+
+# ── Python Bytecode & Cache ─────────────────────────────────────────────
+# Python compiles .py files to .pyc bytecode and stores them here.
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# ── Environment Variables ────────────────────────────────────────────────
+# .env files often contain secret keys, passwords, and API tokens.
+# They must NEVER be committed to version control.
+.env
+.env.*
+!.env.example
+
+# ── Uploaded Media Files ─────────────────────────────────────────────────
+# The uploads/ folder is used as a temporary staging area for user-submitted
+# files. Its contents change constantly and should not be tracked.
+# The .gitkeep file inside is excluded from this rule so the empty
+# directory is preserved in the repository.
+uploads/*
+!uploads/.gitkeep
+
+# ── Flask / Development Artefacts ────────────────────────────────────────
+instance/
+*.log
+
+# ── OS-Generated Files ───────────────────────────────────────────────────
+.DS_Store          # macOS
+Thumbs.db          # Windows
+desktop.ini        # Windows
+
+# ── IDE / Editor Configurations ──────────────────────────────────────────
+# Uncomment the line(s) matching your editor if you don't want these tracked.
+# .vscode/
+# .idea/
+

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Media Forensics — Detect. Analyze. Verify.</title>
+
+  <!--
+    url_for("static", filename="...") is a Flask helper that automatically
+    generates the correct URL for files inside the /static folder.
+    This keeps links working even if the app is deployed under a sub-path.
+  -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+  <!-- ===== Navigation Bar ===== -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <!-- Shield icon (pure Unicode — no external dependency) -->
+      <span class="nav-icon">🛡</span>
+      <span class="nav-title">Media Forensics</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/health" target="_blank">Health</a></li>
+    </ul>
+  </nav>
+
+  <!-- ===== Hero Section ===== -->
+  <main class="hero">
+    <div class="hero-content">
+
+      <!-- Badge label above the heading -->
+      <span class="badge">AI-Powered Deepfake Detection</span>
+
+      <h1 class="hero-title">
+        Detect. <span class="accent">Analyze.</span> Verify.
+      </h1>
+
+      <p class="hero-subtitle">
+        Upload any image or video and let our AI-driven forensic engine
+        determine its authenticity in seconds.
+      </p>
+
+      <!--
+        "Start Analysis" links directly to the Dashboard now that the
+        dashboard page exists. The JS click handler in main.js is kept
+        as a fallback for environments where navigation fails.
+      -->
+      <a href="{{ url_for('dashboard') }}" class="btn-primary" id="startBtn">
+        Start Analysis
+      </a>
+
+      <!-- Placeholder message shown by JavaScript (fallback only) -->
+      <p id="statusMsg" class="status-message"></p>
+
+    </div>
+
+    <!-- ===== Feature Cards ===== -->
+    <div class="feature-grid">
+
+      <div class="feature-card">
+        <span class="feature-icon">🔍</span>
+        <h3>Deepfake Detection</h3>
+        <p>Identify AI-generated or manipulated faces in images and videos.</p>
+      </div>
+
+      <div class="feature-card">
+        <span class="feature-icon">📊</span>
+        <h3>Media Analysis</h3>
+        <p>Examine pixel-level artefacts, metadata, and compression traces.</p>
+      </div>
+
+      <div class="feature-card">
+        <span class="feature-icon">✅</span>
+        <h3>Authenticity Verification</h3>
+        <p>Get a clear authentic / manipulated verdict backed by confidence scores.</p>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <p>Media Forensics &copy; 2026 &mdash; Undergraduate AIML Project</p>
+  </footer>
+
+  <!--
+    JavaScript is loaded at the bottom of <body> so the DOM elements
+    above are already available when the script runs.
+  -->
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
+
