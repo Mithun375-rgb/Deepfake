@@ -408,11 +408,11 @@
               <div class="db-quick-card__body">
                 <h3 class="db-quick-card__title">Image Analysis</h3>
                 <p class="db-quick-card__desc">
-                  Detect AI-generated faces, GAN artefacts, and manipulation
-                  traces in still images.
+                  Upload and validate PNG or JPEG images for upcoming deepfake
+                  detection and forensic checks.
                 </p>
                 <div class="db-quick-card__status">
-                  <span class="db-pill db-pill--coming-soon">Coming Soon</span>
+                  <span class="db-pill db-pill--upload-ready">Upload Ready</span>
                 </div>
               </div>
               <a href="{{ url_for('image_analysis') }}" class="db-quick-card__link"
@@ -460,6 +460,13 @@
 
 
       {# ─────────────────────────────────────────────────────────────────────
+         IMAGE UPLOAD & VALIDATION PAGE
+         ───────────────────────────────────────────────────────────────────── #}
+      {% elif active_page == 'image-analysis' %}
+
+        {% include 'partials/image_upload.html' %}
+
+      {# ─────────────────────────────────────────────────────────────────────
          STUB "COMING SOON" PAGE
          Rendered for every other sidebar link that is not yet implemented
          ───────────────────────────────────────────────────────────────────── #}
@@ -505,7 +512,11 @@
                   <path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.25C17.25 22.15 21 17.25 21 12V7L12 2z"
                         stroke="currentColor" stroke-width="1.6"/>
                 </svg>
-                No data is stored or processed
+                {% if active_page == 'video-analysis' %}
+                  No video is uploaded or processed through this module yet.
+                {% else %}
+                  No data is stored or processed
+                {% endif %}
               </div>
             </div>
 
@@ -524,6 +535,9 @@
   <!-- /main -->
 
   <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+  {% if active_page == 'image-analysis' %}
+    <script src="{{ url_for('static', filename='js/image_upload.js') }}"></script>
+  {% endif %}
 </body>
 </html>
 
